@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ох, домчу! – такси из Краснодара к морю</title>
+<meta name="description" content="Междугороднее такси из Краснодара в Анапу, Геленджик, Новороссийск, Сочи и аэропорт. Цена известна сразу, детское кресло бесплатно.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#5CD2F6; --sky-soft:#E3F7FE; --sun:#FFD21F; --coral:#FF5C72;
+  --ink:#16205E; --sign:#0A8754; --white:#fff;
+  --display:"Dela Gothic One", "Arial Black", sans-serif;
+  --body:"Nunito", "Segoe UI", sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);font-size:18px;line-height:1.55;padding-bottom:44px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
+.lead{font-size:20px;max-width:60ch}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:4px solid var(--ink);font:800 18px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s, box-shadow .15s;box-shadow:0 6px 0 var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-coral{background:var(--coral);color:var(--white)}
+.btn-white{background:var(--white);color:var(--ink)}
+
+/* шапка */
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;font-family:var(--display);font-size:24px}
+.brand img{width:46px;height:46px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{white-space:nowrap;font-weight:800;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+.tel{white-space:nowrap;font-weight:800;text-decoration:none;font-size:20px;background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:8px 18px}
+
+/* первый экран */
+.hero{position:relative;background:linear-gradient(180deg,#5CD2F6 0%,#8FE1FA 72%);overflow:hidden;padding:120px 0 0}
+.sun{position:absolute;right:6%;top:96px;width:150px;height:150px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 22px rgba(255,210,31,.35),0 0 0 48px rgba(255,210,31,.15)}
+.cloud{position:absolute;background:#fff;border-radius:999px;height:34px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:44px;height:44px;left:18px;top:-22px}
+.cloud::after{width:30px;height:30px;left:52px;top:-14px}
+.c1{width:120px;left:8%;top:150px}
+.c2{width:96px;left:46%;top:110px;transform:scale(.8)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:end}
+.hero h1{font-size:clamp(66px,10.5vw,150px);letter-spacing:-.01em;color:var(--ink);text-shadow:5px 5px 0 var(--white)}
+.hero .sub{font-size:22px;font-weight:700;margin:22px 0 24px;max-width:30ch}
+.price-chip{display:inline-block;background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:10px 16px;font-weight:800;margin-bottom:26px;transform:rotate(-2deg)}
+.price-chip b{font-family:var(--display);font-weight:400;font-size:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:70px}
+.hero-car{position:relative;justify-self:center;width:min(520px,100%);cursor:pointer;padding-bottom:6px}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:5px solid var(--ink);border-radius:36px;box-shadow:12px 12px 0 var(--ink);transform:rotate(2deg);transition:transform .25s}
+.hero-car:hover .hero-photo{transform:rotate(0deg) scale(1.02)}
+.hero-car{margin-bottom:-10px;z-index:2}
+.bubble{position:absolute;right:4%;top:2%;background:var(--white);border:4px solid var(--ink);border-radius:22px;padding:8px 18px;font-family:var(--display);font-size:28px;opacity:0;transform:scale(.6) rotate(6deg);transition:.2s}
+.bubble.show{opacity:1;transform:scale(1) rotate(6deg)}
+.road{position:relative;height:96px;background:var(--ink);margin-top:-30px;z-index:0}
+.road::before{content:"";position:absolute;left:0;right:0;top:44px;height:8px;background:repeating-linear-gradient(90deg,var(--sun) 0 60px,transparent 60px 110px);animation:dash 1s linear infinite}
+.hero-grid{z-index:1}
+@keyframes dash{to{background-position:-110px 0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.car .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+
+
+/* маршруты */
+.routes{background:var(--sun);padding:96px 0}
+.routes .lead{margin-bottom:44px}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sign{background:var(--white);border:4px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sign-plate{background:var(--sign);color:var(--white);margin:10px;border-radius:12px;padding:16px 18px;box-shadow:inset 0 0 0 3px var(--white);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sign-plate h3{font-size:clamp(20px,2vw,26px);min-width:0}
+.sign-plate span{font-weight:800;font-size:18px;white-space:nowrap;margin-left:auto}
+.sign-plate .arrow{width:34px;height:34px;flex:none}
+.sign-body{padding:8px 22px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex:1}
+.sign-body p{font-size:16px}
+.sign-body strong{display:block;white-space:nowrap;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
+.pick{min-height:48px;padding:0 18px;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+
+/* почему */
+.why{background:var(--sky-soft);padding:96px 0}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.mood{text-align:center}
+.mood .car{width:180px;margin:0 auto 10px}
+.mood h3{font-size:22px;margin-bottom:8px}
+.mood p{font-size:16px}
+
+/* как заказать */
+.how{background:var(--ink);color:var(--white);padding:96px 0}
+.how h2{color:var(--sun)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:6px dashed var(--sun);padding-top:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--sun);color:var(--ink);font-family:var(--display);font-size:30px;margin-bottom:16px}
+.steps h3{font-size:24px;margin-bottom:8px}
+.steps p{color:#D9E0FF}
+
+/* заявка */
+.order{background:var(--sun);padding:96px 0}
+.order-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start;margin-top:36px}
+.form{background:var(--white);border:4px solid var(--ink);border-radius:28px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:16px}
+.field.full{grid-column:1/-1}
+.field input,.field select{width:100%;min-width:0;font:700 18px var(--body);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;min-height:52px;background:var(--white)}
+.classes{display:flex;gap:10px;flex-wrap:wrap}
+.classes label{flex:1 1 0;min-width:0}
+.classes input{position:absolute;opacity:0}
+.classes span{display:block;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;font-weight:800}
+.classes small{display:block;font-weight:700;font-size:13px}
+.classes input:checked+span{background:var(--ink);color:var(--sun)}
+.classes input:focus-visible+span{outline:4px solid var(--coral);outline-offset:3px}
+.form .btn{grid-column:1/-1}
+.form-note{grid-column:1/-1;font-size:14px}
+.done{grid-column:1/-1;background:var(--sky-soft);border:3px solid var(--ink);border-radius:14px;padding:14px;font-weight:800;display:none}
+.done.show{display:block}
+.quote{text-align:center;position:sticky;top:30px}
+.quote .car{width:260px;margin:0 auto}
+.quote-box{background:var(--ink);color:var(--white);border-radius:24px;padding:22px;margin-top:-10px}
+.quote-box p{color:#D9E0FF}
+.quote-sum{font-family:var(--display);font-size:clamp(44px,6vw,64px);color:var(--sun);line-height:1.1}
+
+/* отзывы */
+.reviews{background:var(--sky);padding:96px 0}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.rev{background:var(--white);border:4px solid var(--ink);border-radius:24px;padding:24px}
+.rev:nth-child(2){transform:rotate(1.5deg)}
+.rev:nth-child(3){transform:rotate(-1deg)}
+.rev b{display:block;margin-top:12px}
+.stars{color:var(--coral);font-size:22px;letter-spacing:3px}
+.demo-note{margin-top:20px;font-size:14px;font-weight:700}
+
+/* подвал */
+.foot{background:var(--ink);color:var(--white);padding:46px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px}
+.foot .brand{color:var(--sun)}
+.foot p{color:#D9E0FF;font-size:16px}
+.maker{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;margin-left:auto}
+.maker img{width:40px;height:40px;border-radius:10px}
+.maker b{color:var(--sun)}
+.maker:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* трасса прокрутки */
+.track{position:fixed;left:0;right:0;bottom:0;height:44px;background:var(--ink);z-index:20;display:flex;align-items:center;padding:0 12px;gap:10px;color:var(--white);font-weight:800;font-size:14px}
+.track-line{position:relative;flex:1;height:100%}
+.track-line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,210,31,.6)}
+.mini{position:absolute;top:4px;left:0;width:64px;transform:translateX(0);transition:transform .1s linear}
+.mini .wheel{transform-box:fill-box;transform-origin:center}
+.wave{color:var(--sky)}
+
+@media (max-width:1100px){.nav{display:none}.tel{margin-left:auto}}
+@media (max-width:980px){
+  .nav{display:none}
+  .hero-grid,.order-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-car{width:min(420px,90%)}
+  .hero-actions{padding-bottom:20px}
+  .signs{grid-template-columns:1fr 1fr}
+  .moods{grid-template-columns:1fr 1fr}
+  .steps,.rev-grid{grid-template-columns:1fr}
+  .quote{position:static}
+  .sun{width:90px;height:90px;top:90px}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .top .wrap{height:70px}
+  .brand{font-size:20px}
+  .tel{font-size:16px;padding:6px 12px;margin-left:auto}
+  .hero{padding-top:96px}
+  .hero .sub{font-size:19px}
+  .hero h1{font-size:clamp(44px,14vw,90px)}
+  .signs{grid-template-columns:minmax(0,1fr)}
+  .sign-plate .arrow{display:none}
+  .sign-plate h3{font-size:22px}
+  .sign-body strong{font-size:26px}
+  .brand span{display:none}
+  .moods{grid-template-columns:1fr 1fr;gap:14px}
+  .mood .car{width:140px}
+  .form{grid-template-columns:minmax(0,1fr);padding:18px}
+  .classes{gap:6px}
+  .classes span{padding:10px 2px;font-size:15px}
+  .classes small{font-size:11px}
+  .routes,.why,.how,.order,.reviews{padding:70px 0}
+  .btn{width:100%}
+  .pick{width:auto}
+  .maker{margin-left:0}
+  .c2{display:none}
+}
+@media (max-width:420px){
+  .sign-body{flex-wrap:wrap}
+  .moods{grid-template-columns:minmax(0,1fr)}
+  .mood .car{width:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="Ох, домчу!"><span>Ох, домчу!</span></a>
+    <nav class="nav">
+      <a href="#routes">Маршруты</a>
+      <a href="#why">Почему со мной</a>
+      <a href="#how">Как заказать</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ох, домчу!</h1>
+      <p class="sub">Такси из Краснодара к морю: Анапа, Геленджик, Новороссийск, Сочи и аэропорт.</p>
+      <p class="price-chip">от <b>3 200 ₽</b> за всю машину, не за место</p>
+      <div class="hero-actions">
+        <a class="btn btn-coral" href="#order">Заказать поездку</a>
+        <a class="btn btn-white" href="https://wa.me/79000000000" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-car" id="heroCar" role="button" tabindex="0" aria-label="Машинка такси, нажмите – посигналит">
+      <img class="hero-photo" src="assets/hero-taxi.webp" width="900" height="900" alt="Весёлая жёлтая машинка такси с глазами-фарами на дороге у моря" fetchpriority="high">
+      <div class="bubble" id="beep" aria-live="polite">Би-би!</div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<section class="routes" id="routes">
+  <div class="wrap">
+    <h2>Куда домчу</h2>
+    <p class="lead">Цена за всю машину до 4 пассажиров. Встречу у подъезда, вокзала или в аэропорту и довезу до двери отеля.</p>
+    <div class="signs" id="signs"></div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>В дороге со мной спокойно</h2>
+    <div class="moods">
+      <div class="mood"><div data-car="happy"></div><h3>Цена сразу</h3><p>Называю стоимость до поездки. Пробки и ожидание до 30 минут ничего не добавляют.</p></div>
+      <div class="mood"><div data-car="wink"></div><h3>Детское кресло</h3><p>Бесплатно. Скажите возраст ребёнка, и кресло или бустер будет в машине.</p></div>
+      <div class="mood"><div data-car="love"></div><h3>Можно с питомцем</h3><p>Котов и собак возим в переноске или на чехле, без доплаты.</p></div>
+      <div class="mood"><div data-car="wow"></div><h3>Чемоданы влезут</h3><p>Три больших чемодана в багажник, а в минивэн – ещё и сапборд.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Как заказать</h2>
+    <ol class="steps">
+      <li><h3>Оставьте заявку</h3><p>Через форму ниже, в WhatsApp или звонком. Можно за час до выезда или за месяц. Перезвоню за 5 минут.</p></li>
+      <li><h3>Уточню детали заказа</h3><p>Адрес, количество пассажиров и багажа, нужно ли детское кресло. Сразу назову точную цену – она не изменится.</p></li>
+      <li><h3>Подам машину</h3><p>Пришлю номер и марку заранее. Платите в конце поездки наличными или переводом.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <h2>Посчитать и заказать</h2>
+    <p class="lead">Выберите маршрут и машину – цена появится сразу.</p>
+    <div class="order-grid">
+      <form class="form" id="form">
+        <label class="field full">Куда едем
+          <select id="route" name="route"></select>
+        </label>
+        <div class="field full">Машина
+          <div class="classes" role="radiogroup">
+            <label><input type="radio" name="cls" value="1" checked><span>Эконом<small>до 4 человек</small></span></label>
+            <label><input type="radio" name="cls" value="1.25"><span>Комфорт<small>просторнее и тише</small></span></label>
+            <label><input type="radio" name="cls" value="1.6"><span>Минивэн<small>до 7 человек</small></span></label>
+          </div>
+        </div>
+        <label class="field">Когда
+          <input type="date" name="date" id="date">
+        </label>
+        <label class="field">Пассажиров
+          <select name="people"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5–7</option></select>
+        </label>
+        <label class="field">Как вас зовут
+          <input type="text" name="name" autocomplete="name" placeholder="Анна">
+        </label>
+        <label class="field">Телефон
+          <input type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+        </label>
+        <button class="btn btn-coral" type="submit">Отправить заявку</button>
+        <p class="done" id="done" role="status"></p>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку телефона для обратного звонка.</p>
+      </form>
+      <aside class="quote" aria-live="polite">
+        <div data-car="wow" id="quoteCar"></div>
+        <div class="quote-box">
+          <p id="quoteRoute">Краснодар → Анапа</p>
+          <div class="quote-sum" id="quoteSum">4 200 ₽</div>
+          <p id="quoteTime">в пути около 2 ч 30 мин</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2>Кого уже домчал</h2>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Ехали в Анапу с двумя детьми и собакой. Кресла уже стояли, водитель сам помог с чемоданами. Цена ровно та, что назвали по телефону.</p><b>Ольга, Краснодар</b></div>
+      <div class="rev"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Самолёт задержали на два часа, а водитель дождался и ничего не взял сверху. До Геленджика домчал быстро и аккуратно.</p><b>Сергей, Москва</b></div>
+      <div class="rev"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Заказала Сочи за неделю, в день поездки напомнили и прислали номер машины. Чистый салон, вода в дорогу. Поедем ещё.</p><b>Марина, Краснодар</b></div>
+    </div>
+    <p class="demo-note">Отзывы-примеры для демо – заменим на настоящие отзывы ваших пассажиров.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="">Ох, домчу!</a>
+    <p>Междугороднее такси Краснодар → море<br>Работаем круглосуточно · <a href="tel:+79000000000">+7 900 000-00-00</a></p>
+    <p>Демо-версия сайта для заказчика</p>
+    <a class="maker" href="https://www.facebook.com/profile.php?id=61596700586467" target="_blank" rel="noopener" title="Мастер в Facebook">
+      <img src="assets/master-m.webp" alt="" width="40" height="40" loading="lazy"><span>Сделано в <b>«Мастер»</b></span>
+    </a>
+  </div>
+</footer>
+
+<div class="track" aria-hidden="true">
+  <span>Краснодар</span>
+  <div class="track-line" id="trackLine"><div class="mini" id="mini"></div></div>
+  <span class="wave">Море ≋</span>
+</div>
+
+<script>
+const INK="#16205E", SUN="#FFD21F", CORAL="#FF5C72";
+
+function heart(x,y){
+  return `<path d="M${x} ${y+16} C${x-26} ${y} ${x-16} ${y-20} ${x} ${y-7} C${x+16} ${y-20} ${x+26} ${y} ${x} ${y+16}Z" fill="${CORAL}"/>`;
+}
+function eye(cx, mood, side){
+  if (mood==="wink" && side==="r")
+    return `<path d="M${cx-26} 228 Q${cx} 246 ${cx+26} 228" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  const inner = mood==="love" ? heart(cx+3,226)
+    : `<circle cx="${cx+6}" cy="230" r="${mood==="wow"?19:16}" fill="${INK}"/><circle cx="${cx+12}" cy="222" r="5.5" fill="#fff"/>`;
+  return `<g class="eye eye-${side}"><circle cx="${cx}" cy="226" r="36" fill="#fff" stroke="${INK}" stroke-width="6"/>${inner}</g>`;
+}
+function brow(cx, mood){
+  const lift = mood==="wow" ? 168 : 178;
+  return `<path d="M${cx-24} 186 Q${cx} ${lift} ${cx+24} 186" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+}
+function mouth(mood){
+  if (mood==="wow") return `<ellipse cx="200" cy="274" rx="15" ry="17" fill="${INK}"/>`;
+  return `<path d="M164 262 Q200 302 236 262Z" fill="${INK}"/><path d="M184 278 Q200 294 216 278 Q200 284 184 278Z" fill="${CORAL}"/>`;
+}
+function car(mood){
+  return `<svg class="car" viewBox="0 0 400 360" role="img" aria-label="Жёлтая машинка такси">
+  <ellipse cx="200" cy="344" rx="150" ry="11" fill="${INK}" opacity=".18"/>
+  <rect x="62" y="282" width="58" height="54" rx="14" fill="${INK}"/>
+  <rect x="280" y="282" width="58" height="54" rx="14" fill="${INK}"/>
+  <ellipse cx="76" cy="158" rx="20" ry="11" fill="${SUN}" stroke="${INK}" stroke-width="5" transform="rotate(-18 76 158)"/>
+  <ellipse cx="324" cy="158" rx="20" ry="11" fill="${SUN}" stroke="${INK}" stroke-width="5" transform="rotate(18 324 158)"/>
+  <path d="M95 172 L127 92 Q136 70 160 70 L240 70 Q264 70 273 92 L305 172Z" fill="${SUN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 164 L145 102 Q150 92 162 92 L238 92 Q250 92 255 102 L280 164Z" fill="#A8EAF9" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M150 150 L172 104" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <rect x="40" y="160" width="320" height="136" rx="58" fill="${SUN}" stroke="${INK}" stroke-width="6"/>
+  <rect x="160" y="40" width="80" height="30" rx="8" fill="#fff" stroke="${INK}" stroke-width="5"/>
+  <text x="200" y="61" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-size="15" fill="${INK}">ТАКСИ</text>
+  <ellipse cx="80" cy="268" rx="18" ry="10" fill="${CORAL}" opacity=".5"/>
+  <ellipse cx="320" cy="268" rx="18" ry="10" fill="${CORAL}" opacity=".5"/>
+  ${brow(128,mood)}${brow(272,mood)}
+  ${eye(128,mood,"l")}${eye(272,mood,"r")}
+  ${mouth(mood)}
+  <rect x="50" y="290" width="300" height="22" rx="11" fill="${INK}"/>
+  <rect x="160" y="287" width="80" height="24" rx="5" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <text x="200" y="304" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="${INK}">ОХ 777 23</text>
+</svg>`;
+}
+document.querySelectorAll("[data-car]").forEach(el => el.innerHTML = car(el.dataset.car));
+
+/* маршруты */
+const ROUTES = [
+  {city:"Анапа", km:170, time:"2 ч 30 мин", price:4200},
+  {city:"Геленджик", km:175, time:"2 ч 40 мин", price:4300},
+  {city:"Новороссийск", km:150, time:"2 ч", price:3800},
+  {city:"Джубга", km:120, time:"1 ч 50 мин", price:3200},
+  {city:"Сочи", km:300, time:"5 ч", price:7900},
+  {city:"Аэропорт Пашковский", short:"Аэропорт", km:15, time:"25 мин", price:900},
+];
+const rub = n => n.toLocaleString("ru-RU").replace(/ /g," ") + " ₽";
+const arrow = `<svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h24M20 9l11 11-11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+document.getElementById("signs").innerHTML = ROUTES.map((r,i)=>`
+  <article class="sign">
+    <div class="sign-plate"><h3>${r.short||r.city}</h3><span>${r.km} км</span>${arrow}</div>
+    <div class="sign-body">
+      <p>в пути ≈ ${r.time}<strong>от ${rub(r.price)}</strong></p>
+      <button class="btn btn-sun pick" type="button" data-i="${i}">Поехали</button>
+    </div>
+  </article>`).join("");
+
+const routeSel = document.getElementById("route");
+routeSel.innerHTML = ROUTES.map((r,i)=>`<option value="${i}">Краснодар → ${r.city}</option>`).join("");
+const form = document.getElementById("form");
+function quote(){
+  const r = ROUTES[routeSel.value];
+  const k = parseFloat(form.cls.value);
+  const sum = Math.round(r.price*k/100)*100;
+  document.getElementById("quoteRoute").textContent = `Краснодар → ${r.city}`;
+  document.getElementById("quoteSum").textContent = rub(sum);
+  document.getElementById("quoteTime").textContent = `в пути около ${r.time}`;
+  return sum;
+}
+form.addEventListener("change", quote);
+document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+  routeSel.value = b.dataset.i; quote();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}));
+const d = new Date(); d.setDate(d.getDate()+1);
+document.getElementById("date").value = d.toISOString().slice(0,10);
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const done = document.getElementById("done");
+  done.textContent = `Заявка отправлена: ${routeSel.options[routeSel.selectedIndex].text}, ${quote().toLocaleString("ru-RU")} ₽. Перезвоним за 5 минут. (Это демо – заявка никуда не ушла.)`;
+  done.classList.add("show");
+  document.getElementById("quoteCar").innerHTML = car("love");
+});
+quote();
+
+/* би-би */
+const hero = document.getElementById("heroCar"), beep = document.getElementById("beep");
+function honk(){ beep.classList.add("show"); clearTimeout(honk.t); honk.t = setTimeout(()=>beep.classList.remove("show"), 1200); }
+hero.addEventListener("click", honk);
+hero.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); honk(); } });
+
+/* машинка на трассе внизу */
+const mini = document.getElementById("mini"), line = document.getElementById("trackLine");
+mini.innerHTML = `<svg viewBox="0 0 120 60"><path d="M8 40 Q8 26 22 24 L40 24 L52 10 Q55 6 62 6 L84 6 Q90 6 94 12 L104 24 Q116 26 116 40 L116 44 Q116 48 112 48 L12 48 Q8 48 8 44Z" fill="${SUN}" stroke="${INK}" stroke-width="3"/>
+  <path d="M57 12 L84 12 L95 24 L48 24Z" fill="#A8EAF9" stroke="${INK}" stroke-width="2.5"/>
+  <circle cx="105" cy="33" r="7" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="107" cy="34" r="3.2" fill="${INK}"/>
+  <g class="wheel"><circle cx="32" cy="48" r="9" fill="${INK}"/><circle cx="32" cy="48" r="3" fill="${SUN}"/><rect x="31" y="40" width="2" height="4" fill="${SUN}"/></g>
+  <g class="wheel"><circle cx="92" cy="48" r="9" fill="${INK}"/><circle cx="92" cy="48" r="3" fill="${SUN}"/><rect x="91" y="40" width="2" height="4" fill="${SUN}"/></g></svg>`;
+const wheels = mini.querySelectorAll(".wheel");
+function drive(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  const x = p * (line.clientWidth - mini.clientWidth);
+  mini.style.transform = `translateX(${x}px)`;
+  wheels.forEach(w => w.style.transform = `rotate(${x*4}deg)`);
+}
+addEventListener("scroll", drive, {passive:true});
+addEventListener("resize", drive);
+drive();
+</script>
+</body>
+</html>
