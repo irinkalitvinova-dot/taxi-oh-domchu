@@ -330,7 +330,7 @@ h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
       <div class="rev"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Самолёт задержали на два часа, а водитель дождался и ничего не взял сверху. До Геленджика домчал быстро и аккуратно.</p><b>Сергей, Москва</b></div>
       <div class="rev"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Заказала Сочи за неделю, в день поездки напомнили и прислали номер машины. Чистый салон, вода в дорогу. Поедем ещё.</p><b>Марина, Краснодар</b></div>
     </div>
-    <p class="demo-note">Отзывы-примеры для демо – заменим на настоящие отзывы ваших пассажиров.</p>
+    <p class="demo-note">Отзывы-примеры: в рабочем сайте здесь будут отзывы ваших пассажиров.</p>
   </div>
 </section>
 </main>
@@ -339,7 +339,7 @@ h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/logo.svg" alt="">Ох, домчу!</a>
     <p>Междугороднее такси Краснодар → море<br>Работаем круглосуточно · <a href="tel:+79000000000">+7 900 000-00-00</a></p>
-    <p>Демо-версия сайта для заказчика</p>
+    
     <a class="maker" href="https://www.facebook.com/profile.php?id=61596700586467" target="_blank" rel="noopener" title="Мастер в Facebook">
       <img src="assets/master-m.webp" alt="" width="40" height="40" loading="lazy"><span>Сделано в <b>«Мастер»</b></span>
     </a>
@@ -440,7 +440,7 @@ document.getElementById("date").value = d.toISOString().slice(0,10);
 form.addEventListener("submit", e => {
   e.preventDefault();
   const done = document.getElementById("done");
-  done.textContent = `Заявка отправлена: ${routeSel.options[routeSel.selectedIndex].text}, ${quote().toLocaleString("ru-RU")} ₽. Перезвоним за 5 минут. (Это демо – заявка никуда не ушла.)`;
+  done.textContent = `Заявка отправлена: ${routeSel.options[routeSel.selectedIndex].text}, ${quote().toLocaleString("ru-RU")} ₽. Перезвоним за 5 минут. (Это пример сайта студии «Мастер» – заявка не отправляется.)`;
   done.classList.add("show");
   document.getElementById("quoteCar").innerHTML = car("love");
 });
