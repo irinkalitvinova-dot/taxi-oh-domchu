@@ -454,8 +454,8 @@ hero.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.pr
 
 /* машинка на трассе внизу */
 const mini = document.getElementById("mini"), line = document.getElementById("trackLine");
-mini.innerHTML = `<svg viewBox="0 0 120 60"><path d="M8 40 Q8 26 22 24 L40 24 L52 10 Q55 6 62 6 L84 6 Q90 6 94 12 L104 24 Q116 26 116 40 L116 44 Q116 48 112 48 L12 48 Q8 48 8 44Z" fill="${SUN}" stroke="${INK}" stroke-width="3"/>
-  <path d="M57 12 L84 12 L95 24 L48 24Z" fill="#A8EAF9" stroke="${INK}" stroke-width="2.5"/>
+mini.innerHTML = `<svg viewBox="0 0 120 60"><g transform="translate(124,0) scale(-1,1)"><path d="M8 40 Q8 26 22 24 L40 24 L52 10 Q55 6 62 6 L84 6 Q90 6 94 12 L104 24 Q116 26 116 40 L116 44 Q116 48 112 48 L12 48 Q8 48 8 44Z" fill="${SUN}" stroke="${INK}" stroke-width="3"/>
+  <path d="M57 12 L84 12 L95 24 L48 24Z" fill="#A8EAF9" stroke="${INK}" stroke-width="2.5"/></g>
   <circle cx="105" cy="33" r="7" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="107" cy="34" r="3.2" fill="${INK}"/>
   <g class="wheel"><circle cx="32" cy="48" r="9" fill="${INK}"/><circle cx="32" cy="48" r="3" fill="${SUN}"/><rect x="31" y="40" width="2" height="4" fill="${SUN}"/></g>
   <g class="wheel"><circle cx="92" cy="48" r="9" fill="${INK}"/><circle cx="92" cy="48" r="3" fill="${SUN}"/><rect x="91" y="40" width="2" height="4" fill="${SUN}"/></g></svg>`;
