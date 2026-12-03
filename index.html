@@ -471,5 +471,51 @@ addEventListener("scroll", drive, {passive:true});
 addEventListener("resize", drive);
 drive();
 </script>
+<style>
+/* подгонка под экран ноутбука (100%) */
+@media (min-width:981px) and (max-height:960px){
+.hero{padding-top:min(13vh,104px)}
+.hero h1{font-size:min(118px,7.6vw,13.5vh)}
+.hero .sub{font-size:clamp(16px,2.8vh,22px);margin:2vh 0}
+.price-chip{padding:1vh 16px;margin-bottom:2.4vh}
+.hero-actions{padding-bottom:4vh}
+.hero-car{width:min(520px,64vh)}
+.road{height:min(96px,11vh)}
+.road::before{top:46%}
+.routes,.why,.how,.order,.reviews,.mapsec{padding-top:4.5vh!important;padding-bottom:4.5vh!important}
+.routes h2,.why h2,.how h2,.order h2,.reviews h2,.mapsec h2{font-size:min(60px,7.6vh);margin-bottom:1vh}
+.routes .lead,.order .lead,.reviews .lead,.mapsec .lead{font-size:clamp(15px,2.5vh,20px)}
+.routes .lead{margin-bottom:2.5vh}
+.tabs{margin-bottom:2vh}
+.signs{gap:min(26px,2.4vh) 22px}
+.sign-plate{margin:8px;padding:1.4vh 16px}
+.sign-body{padding:0 20px 1.8vh}
+.sign-body p{font-size:15px}
+.sign-body strong{font-size:min(30px,4.4vh)}
+.signs:has(.sign:nth-child(7)){grid-template-columns:repeat(5,1fr);gap:2vh 14px}
+.signs:has(.sign:nth-child(7)) .sign-plate{margin:6px;padding:1.2vh 10px}
+.signs:has(.sign:nth-child(7)) .sign-plate h3{font-size:17px}
+.signs:has(.sign:nth-child(7)) .sign-plate span{font-size:14px}
+.signs:has(.sign:nth-child(7)) .arrow{display:none}
+.signs:has(.sign:nth-child(7)) .sign-body{padding:0 12px 1.4vh;flex-direction:column;align-items:stretch;gap:1vh}
+.signs:has(.sign:nth-child(7)) .sign-body p{font-size:13px}
+.signs:has(.sign:nth-child(7)) .sign-body strong{font-size:min(26px,3.8vh)}
+.order-grid{margin-top:2vh}
+.form{grid-template-columns:repeat(3,minmax(0,1fr));padding:2.4vh 24px;gap:1.5vh 14px}
+.form .field{gap:4px;font-size:14px}
+.form input,.form select{padding-top:1vh!important;padding-bottom:1vh!important;min-height:0!important;height:clamp(38px,6.4vh,50px)}
+.form .field:not(.full):has([name=name]){grid-column:span 1}
+.form .field.full:has([type=tel]){grid-column:span 2}
+.form .field:not(.full):has([type=tel]){grid-column:1/-1}
+.form .btn{padding-top:1.4vh;padding-bottom:1.4vh}
+.form-note{font-size:12px}
+.form .done:empty{display:none}
+.quote .car{width:min(260px,26vh)}
+.quote-box{padding:2vh 22px}
+.quote-sum{font-size:min(54px,7vh)}
+.rev-grid{margin-top:3vh}
+.mapsec iframe.map,.mapsec .map{height:min(420px,66vh)!important;min-height:0!important}
+}
+</style>
 </body>
 </html>
